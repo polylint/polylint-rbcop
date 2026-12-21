@@ -17,6 +17,6 @@ updates:
       cargo:
         patterns: ["*"]
     ignore:
-      # ruby-prism-sys must match vendor/ruby-prism (rbcop-ruby-prism, a path crate): both move with
+      # ruby-prism-sys must match vendor/ruby-prism (polylint-rbcop-ruby-prism, a path crate): both move with
       # a Prism upgrade, by hand. rubydex is a path crate too (vendor/rubydex).
       - dependency-name: ruby-prism-sys

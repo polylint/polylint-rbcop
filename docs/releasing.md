@@ -66,9 +66,9 @@ built and uploaded by hand (steps 2 to 7) get no attestation. Check one with
 
 After the release is published, from a clean checkout of its tag:
 
-    cargo publish --locked -p rbcop-ruby-prism   # only when vendor/ruby-prism changed
-    cargo publish --locked -p rbcop-rubydex      # only when vendor/rubydex changed
-    cargo publish --locked -p rbcop
+    cargo publish --locked -p polylint-rbcop-ruby-prism   # only when vendor/ruby-prism changed
+    cargo publish --locked -p polylint-rbcop-rubydex      # only when vendor/rubydex changed
+    cargo publish --locked -p polylint-rbcop
 
 In that order: each needs the ones before it to be on crates.io. A published version cannot be
 replaced, so a change under `vendor/` also bumps that crate's version and the exact versions that

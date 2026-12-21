@@ -1,4 +1,15 @@
-# rbcop
+# polylint-rbcop
+
+> **This is Polylint's fork of [costajohnt/rbcop](https://github.com/costajohnt/rbcop).** It exists so that [polylint](https://github.com/polylint/polylint) can depend on a published crate while its changes are not yet in an upstream release. Use the upstream `rbcop` crate and gem unless you are polylint. The fork's default branch is `polylint-rbcop`; `master` mirrors upstream.
+>
+> What the fork changes against the upstream release it tracks:
+>
+> - **Library API:** per-offense correction edits (`Config::record_edits`), the safe or unsafe applicability of a cop's correction (`Config::autocorrect_mode`), the cop catalog (`rbcop::cops()`) and per-file warnings (`Report::warnings`), as in upstream pull requests 861 and 863.
+> - **Prism 2.x:** `ruby-prism-sys` 2.x, so rbcop and `rubyfmt` can share a lockfile (upstream pull request 864), and the dependency refresh of upstream pull request 865.
+> - **Packaging:** the package is `polylint-rbcop` (the library and the binary are still `rbcop`; a dependent writes `rbcop = { package = "polylint-rbcop", version = "..." }`). The vendored crates are `polylint-rbcop-ruby-prism` and `polylint-rbcop-rubydex`. The fork's versions are its own line, starting at 0.4.1.
+> - **Releases:** pushing a `polylint-rbcop-vX.Y.Z` tag that is on the `polylint-rbcop` branch and matches `Cargo.toml` runs `.github/workflows/publish-polylint-rbcop.yml`, which publishes the three crates to crates.io by trusted publishing. The fork publishes no binaries or gems.
+>
+> When upstream releases these changes the fork is retired and polylint depends on `rbcop` again. The rest of this README is upstream's.
 
 <p align="center"><img src="docs/rbcop.jpg" alt="rbcop logo: a rust-colored shield with a ruby" width="480"></p>
 

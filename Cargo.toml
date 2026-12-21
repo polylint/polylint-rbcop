@@ -1,8 +1,10 @@
 [package]
-name = "rbcop"
-version = "0.4.0"
-description = "RuboCop reimplemented in Rust, aiming for byte-identical output"
-repository = "https://github.com/costajohnt/rbcop"
+name = "polylint-rbcop"
+# The fork's own version line: 0.4.1 is the first release after upstream rbcop 0.4.0.
+version = "0.4.1"
+description = "Polylint's fork of rbcop, with a library API and Prism 2.x. Use the rbcop crate instead."
+repository = "https://github.com/polylint/polylint-rbcop"
+homepage = "https://github.com/polylint/polylint-rbcop"
 readme = "README.md"
 # `if let` match guards need 1.95 (1.94 rejects them); ci.yml checks this version builds.
 rust-version = "1.95"
@@ -13,17 +15,26 @@ license = "MIT"
 keywords = ["ruby", "rubocop", "linter", "formatter"]
 categories = ["development-tools"]
 
+# The package is renamed; the library and the binary keep their names.
+[lib]
+name = "rbcop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rbcop"
+path = "src/main.rs"
+
 [dependencies]
 libc = "0.2"
 fancy-regex = "0.21.0"
 regex = "1.13.2"
 # crates.io's ruby-prism plus vendor/ruby-prism.patches (scripts/prism-patch.sh), under a name of its
 # own: crates that depend on rbcop would not see a [patch] table.
-ruby-prism = { package = "rbcop-ruby-prism", version = "=2.3.0", path = "vendor/ruby-prism" }
+ruby-prism = { package = "polylint-rbcop-ruby-prism", version = "=2.3.0", path = "vendor/ruby-prism" }
 ruby-prism-sys = "2.3.0"
 # AllCops/UseProjectIndex (#295): RuboCop builds its project index with the rubydex gem;
 # vendor/rubydex is that gem's Rust core, so the index resolves exactly as RuboCop's does.
-rubydex = { package = "rbcop-rubydex", version = "=0.4.1", path = "vendor/rubydex" }
+rubydex = { package = "polylint-rbcop-rubydex", version = "=0.4.1", path = "vendor/rubydex" }
 # The result cache's build digest (src/cache.rs); already built for rubydex.
 xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
 

@@ -11,7 +11,7 @@
 
 [package]
 edition = "2021"
-name = "rbcop-ruby-prism"
+name = "polylint-rbcop-ruby-prism"
 version = "2.3.0"
 authors = [
     "Steve Loveless <steve.loveless@gmail.com>",

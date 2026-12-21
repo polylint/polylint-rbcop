@@ -409,6 +409,49 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
+name = "polylint-rbcop"
+version = "0.4.1"
+dependencies = [
+ "fancy-regex",
+ "libc",
+ "mimalloc",
+ "polylint-rbcop-ruby-prism",
+ "polylint-rbcop-rubydex",
+ "regex",
+ "ruby-prism-sys",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "polylint-rbcop-ruby-prism"
+version = "2.3.0"
+dependencies = [
+ "ruby-prism-sys",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "polylint-rbcop-rubydex"
+version = "0.4.1"
+dependencies = [
+ "bitflags",
+ "bytecount",
+ "crossbeam-channel",
+ "crossbeam-deque",
+ "crossbeam-utils",
+ "glob",
+ "libc",
+ "line-index",
+ "polylint-rbcop-ruby-prism",
+ "ruby-rbs",
+ "serde",
+ "toml",
+ "url",
+ "xxhash-rust",
+]
+
+[[package]]
 name = "potential_utf"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -443,49 +486,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
-]
-
-[[package]]
-name = "rbcop"
-version = "0.4.0"
-dependencies = [
- "fancy-regex",
- "libc",
- "mimalloc",
- "rbcop-ruby-prism",
- "rbcop-rubydex",
- "regex",
- "ruby-prism-sys",
- "xxhash-rust",
-]
-
-[[package]]
-name = "rbcop-ruby-prism"
-version = "2.3.0"
-dependencies = [
- "ruby-prism-sys",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "rbcop-rubydex"
-version = "0.4.1"
-dependencies = [
- "bitflags",
- "bytecount",
- "crossbeam-channel",
- "crossbeam-deque",
- "crossbeam-utils",
- "glob",
- "libc",
- "line-index",
- "rbcop-ruby-prism",
- "ruby-rbs",
- "serde",
- "toml",
- "url",
- "xxhash-rust",
 ]
 
 [[package]]

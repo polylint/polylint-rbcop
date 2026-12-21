@@ -1,0 +1,68 @@
+# Publishes the polylint-rbcop crate and its vendored dependencies (this fork's packages) from the
+# polylint-rbcop branch. Triggered by a `polylint-rbcop-vX.Y.Z` tag; the tag must point at the
+# polylint-rbcop branch and match Cargo.toml. Authenticates with crates.io trusted publishing, so no
+# API token is stored.
+name: Publish polylint-rbcop
+
+on:
+  push:
+    tags: ["polylint-rbcop-v*"]
+
+concurrency:
+  group: publish-polylint-rbcop
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'polylint/polylint-rbcop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tag matches Cargo.toml and the polylint-rbcop branch
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "polylint-rbcop") | .version')"
+          if [ "${TAG#polylint-rbcop-v}" != "$version" ]; then
+            echo "::error::tag ${TAG} does not match Cargo.toml version ${version}" >&2
+            exit 1
+          fi
+          git fetch --no-tags origin polylint-rbcop
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/polylint-rbcop; then
+            echo "::error::${TAG} is not on the polylint-rbcop branch" >&2
+            exit 1
+          fi
+
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
+        id: auth
+
+      # Each crate needs the ones before it on crates.io. A crate whose version is already
+      # published (the vendored ones change rarely) is skipped; any other failure fails the job.
+      - name: Publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          set -uo pipefail
+          for package in polylint-rbcop-ruby-prism polylint-rbcop-rubydex polylint-rbcop; do
+            if output="$(cargo publish --locked -p "$package" 2>&1)"; then
+              printf '%s\n' "$output"
+            elif printf '%s' "$output" | grep -q 'already exists'; then
+              echo "${package}: version already published, skipping"
+            else
+              printf '%s\n' "$output" >&2
+              exit 1
+            fi
+          done
