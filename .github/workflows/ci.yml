@@ -1,4 +1,4 @@
-# The fast tier of scripts/ci.sh on every pull request and every push to master: cargo fmt
+# The fast tier of scripts/ci.sh on every pull request and every push to master or polylint-rbcop: cargo fmt
 # --check, clippy -D warnings, build and cargo test, all --release --locked. The corpus tier
 # (check-cops, check-cold, check-plugins) needs the corpora and oracles of the self-hosted CI host
 # and stays there (docs/porting-cops.md).
@@ -15,7 +15,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [master, polylint-rbcop]
 
 permissions:
   contents: read

@@ -59,7 +59,7 @@ jobs:
           for package in polylint-rbcop-ruby-prism polylint-rbcop-rubydex polylint-rbcop; do
             if output="$(cargo publish --locked -p "$package" 2>&1)"; then
               printf '%s\n' "$output"
-            elif printf '%s' "$output" | grep -q 'already exists'; then
+            elif grep -q 'already exists' <<<"$output"; then
               echo "${package}: version already published, skipping"
             else
               printf '%s\n' "$output" >&2
