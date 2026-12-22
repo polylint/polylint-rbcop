@@ -1,7 +1,7 @@
 [package]
 name = "polylint-rbcop"
 # The fork's own version line: 0.4.1 is the first release after upstream rbcop 0.4.0.
-version = "0.4.1"
+version = "0.4.2"
 description = "Polylint's fork of rbcop, with a library API and Prism 2.x. Use the rbcop crate instead."
 repository = "https://github.com/polylint/polylint-rbcop"
 homepage = "https://github.com/polylint/polylint-rbcop"
@@ -34,7 +34,7 @@ ruby-prism = { package = "polylint-rbcop-ruby-prism", version = "=2.3.0", path =
 ruby-prism-sys = "2.3.0"
 # AllCops/UseProjectIndex (#295): RuboCop builds its project index with the rubydex gem;
 # vendor/rubydex is that gem's Rust core, so the index resolves exactly as RuboCop's does.
-rubydex = { package = "polylint-rbcop-rubydex", version = "=0.4.1", path = "vendor/rubydex" }
+rubydex = { package = "polylint-rbcop-rubydex", version = "=0.4.2", path = "vendor/rubydex" }
 # The result cache's build digest (src/cache.rs); already built for rubydex.
 xxhash-rust = { version = "0.8.15", features = ["xxh3"] }
 
