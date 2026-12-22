@@ -345,14 +345,12 @@ fn directive_warnings_are_in_the_report_of_their_file_only() {
     let config = Config::from_yaml("AllCops:\n  NewCops: disable\n", Path::new("/app/.rubocop.yml")).unwrap();
     let path = Path::new("/app/a.rb");
     let warned = lint(b"# rubocop:disable LineLength\nx = 1\n", path, &config);
-    // A drive letter may precede the path where paths have one (Windows).
-    assert_eq!(warned.warnings.len(), 1, "{:?}", warned.warnings);
-    assert!(
-        warned.warnings[0].ends_with(
-            "/app/a.rb: Warning: no department given for LineLength. Run `rubocop -a --only Migration/DepartmentName` to fix."
-        ),
-        "{:?}",
-        warned.warnings
+    assert_eq!(
+        warned.warnings,
+        [format!(
+            "{}: Warning: no department given for LineLength. Run `rubocop -a --only Migration/DepartmentName` to fix.",
+            rbcop::config::ruby_path(path)
+        )]
     );
     assert!(warned.errors.is_empty(), "{:?}", warned.errors);
     // Nothing carries over to the next file linted on this thread.
