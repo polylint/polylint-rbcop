@@ -47,7 +47,7 @@ categories = [
     "parsing",
 ]
 license = "MIT"
-repository = "https://github.com/costajohnt/rbcop"
+repository = "https://github.com/polylint/polylint-rbcop"
 
 [features]
 default = ["vendored"]

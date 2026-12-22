@@ -9,7 +9,7 @@ edition = "2024"
 rust-version = "1.89.0"
 license = "MIT"
 description = "The Rust core of the rubydex gem, as rbcop uses it. Not a general-purpose copy: use rubydex"
-repository = "https://github.com/costajohnt/rbcop"
+repository = "https://github.com/polylint/polylint-rbcop"
 
 [lib]
 name = "rubydex"
